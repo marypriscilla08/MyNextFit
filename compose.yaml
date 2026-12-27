@@ -1,0 +1,17 @@
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${SA_PASSWORD}
+    ports: ["127.0.0.1:1433:1433"]
+    volumes: ["dbdata:/var/opt/mssql"]
+  storage:
+    image: mcr.microsoft.com/azure-storage/azurite
+    ports: ["127.0.0.1:10000:10000"]
+    command: azurite-blob --blobHost 0.0.0.0
+  mail:
+    image: axllent/mailpit
+    ports: ["127.0.0.1:1025:1025", "127.0.0.1:8025:8025"]
+volumes:
+  dbdata:
